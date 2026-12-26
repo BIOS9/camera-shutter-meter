@@ -1,8 +1,8 @@
 # Part selection
 
 Searched 2026-12-26 with `tools/parts.py` against the JLCPCB/LCSC catalogue of
-2026-12-22. Prices are US$ each at 10 off, from that catalogue. DigiKey, Mouser
-and element14 have not been searched yet. Distributor parameters contain
+2026-12-22. Prices are US$ each at 10 off, from that catalogue. DigiKey was used for
+photodiodes; Mouser and element14 have not been searched yet. Distributor parameters contain
 mistakes, so a pick is only final once its datasheet has been checked.
 
 ## ADC: 2 x ADS7953 (TSSOP-38)
@@ -30,12 +30,20 @@ because the aperture limits edge speed. Second source: TP2414-SR (C248721).
 
 ## Photodiode: SFH 2704
 
-    tools/parts.py photodiode 'wlo<=600' 'pkg!~插件|TO-|DIP|Through|P=' 'stock>=20'
+DigiKey lists active area, so it was used for the ranking: every in-stock
+photodiode up to US$17.63 (597 of 656 parts), filtered to surface mount,
+0.8-5 mm^2, sensitive at 600-680 nm. Single-unit DigiKey prices, 2026-12-26:
 
-C2833005, 0.63, 106 in stock. The catalogue has no active area or capacitance,
-so this search cannot rank photodiodes properly; repeat it on DigiKey. SFH 2704
-does meet every requirement according to its own datasheet. Alternatives:
-SFH 2704A (C26710477, area not checked), VEMD8080 (C511402, 4.6 mm^2).
+| Part | Area mm^2 | Price | Stock | Notes |
+|---|---|---|---|---|
+| **SFH 2704** | 1.51 | 0.93 | 14150 | cheapest match; 13.4 pF at 0 V |
+| SFH 2704A | 1.51 | 1.19 | 5376 | |
+| VEMD2704 | 1.51 | 1.36 | 11572 | Vishay; second source if the footprint matches (not checked) |
+| VEMD6060X01 | 0.85 | 1.76 | 2490 | below the 1.0 mm width requirement |
+| SFH 2705 | 3.4 | 2.00 | 55773 | |
+| VEMD8080 | 4.5 | 2.36 | 8751 | |
+
+At LCSC, SFH 2704 is C2833005: 0.63 at 10 off, 106 in stock.
 
 ## Controller
 

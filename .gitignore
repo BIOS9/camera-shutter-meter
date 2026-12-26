@@ -4,3 +4,7 @@
 .env
 result
 __pycache__/
+*client_id*
+*client_secret*
+*api_key*
+*.key
