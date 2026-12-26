@@ -1,13 +1,13 @@
 """Minimal Mouser Search API client (stdlib only).
 
-The key is read from mouser_api_key.txt in the repository root (git-ignored).
+The key is read from mouser_api_key.txt in ~/.config/camera-shutter-meter, outside the repository.
 Mouser wants it in the URL, so URLs are never printed or put in errors.
 Limits: 30 calls a minute, 1000 a day, 50 results a call.
 """
 import json, urllib.error, urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+KEYS = Path.home() / ".config" / "camera-shutter-meter"
 
 
 class MouserError(Exception):
@@ -16,7 +16,7 @@ class MouserError(Exception):
 
 class Mouser:
     def __init__(self):
-        self._key = (ROOT / "mouser_api_key.txt").read_text().strip()
+        self._key = (KEYS / "mouser_api_key.txt").read_text().strip()
 
     def __repr__(self):
         return "<Mouser>"

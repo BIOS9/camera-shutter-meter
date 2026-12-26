@@ -10,8 +10,10 @@ lens mount, and light at each sensor is digitised and streamed to a PC.
 - [docs/design.md](docs/design.md): the current design and open questions
 - [docs/parts.md](docs/parts.md): part search results and picks
 - `tools/parts.py`: offline parametric search; run `--fetch` once first
-- `tools/digikey.py`: DigiKey API client; needs `digikey_client_id.txt` and
-  `digikey_client_secret.txt` in the repository root (git-ignored)
-- `tools/mouser.py`: Mouser API client; needs `mouser_api_key.txt`, likewise
+- `tools/digikey.py`, `tools/mouser.py`: supplier API clients
+
+API keys live outside the repository, in `~/.config/camera-shutter-meter/`
+(`digikey_client_id.txt`, `digikey_client_secret.txt`, `mouser_api_key.txt`).
+Never put them in this directory.
 
 Status: choosing parts. Nothing has been built or ordered from this repository.

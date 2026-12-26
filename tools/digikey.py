@@ -1,13 +1,14 @@
 """Minimal DigiKey Product Information v4 client (stdlib only).
 
 Credentials are read from digikey_client_id.txt and digikey_client_secret.txt
-in the repository root (git-ignored). They and the access token are never
+in ~/.config/camera-shutter-meter, outside the repository. They and the access token are never
 printed, logged, cached or put on a command line.
 """
 import json, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+KEYS = Path.home() / ".config" / "camera-shutter-meter"
 API = "https://api.digikey.com"
 
 
@@ -18,8 +19,8 @@ class DigiKeyError(Exception):
 class DigiKey:
     def __init__(self, site="US", currency="USD"):
         self._locale = (site, currency)
-        self._id = (ROOT / "digikey_client_id.txt").read_text().strip()
-        self._secret = (ROOT / "digikey_client_secret.txt").read_text().strip()
+        self._id = (KEYS / "digikey_client_id.txt").read_text().strip()
+        self._secret = (KEYS / "digikey_client_secret.txt").read_text().strip()
         self._token = None
         self.remaining = None
 
