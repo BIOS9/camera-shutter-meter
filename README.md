@@ -9,6 +9,7 @@ lens mount, and light at each sensor is digitised and streamed to a PC.
 - [docs/requirements.md](docs/requirements.md): what each part must do, and why
 - [docs/design.md](docs/design.md): the current design and open questions
 - [docs/parts.md](docs/parts.md): part search results and picks
+- [docs/budget.md](docs/budget.md): cheaper version, with parts list and alternatives
 - `tools/parts.py`: offline parametric search; run `--fetch` once first
 - `tools/digikey.py`, `tools/mouser.py`: supplier API clients
 
