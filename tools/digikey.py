@@ -16,7 +16,8 @@ class DigiKeyError(Exception):
 
 
 class DigiKey:
-    def __init__(self):
+    def __init__(self, site="US", currency="USD"):
+        self._locale = (site, currency)
         self._id = (ROOT / "digikey_client_id.txt").read_text().strip()
         self._secret = (ROOT / "digikey_client_secret.txt").read_text().strip()
         self._token = None
@@ -53,7 +54,8 @@ class DigiKey:
         return self._send(urllib.request.Request(
             API + path, None if body is None else json.dumps(body).encode(),
             {"Authorization": f"Bearer {self._token}", "X-DIGIKEY-Client-Id": self._id,
-             "X-DIGIKEY-Locale-Site": "US", "X-DIGIKEY-Locale-Currency": "USD",
+             "X-DIGIKEY-Locale-Site": self._locale[0],
+             "X-DIGIKEY-Locale-Currency": self._locale[1],
              "X-DIGIKEY-Locale-Language": "en", "Content-Type": "application/json",
              "Accept": "application/json"}))
 

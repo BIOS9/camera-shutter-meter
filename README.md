@@ -12,5 +12,6 @@ lens mount, and light at each sensor is digitised and streamed to a PC.
 - `tools/parts.py`: offline parametric search; run `--fetch` once first
 - `tools/digikey.py`: DigiKey API client; needs `digikey_client_id.txt` and
   `digikey_client_secret.txt` in the repository root (git-ignored)
+- `tools/mouser.py`: Mouser API client; needs `mouser_api_key.txt`, likewise
 
 Status: choosing parts. Nothing has been built or ordered from this repository.
