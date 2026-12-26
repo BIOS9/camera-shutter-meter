@@ -18,7 +18,22 @@ mistakes, so a pick is only final once its datasheet has been checked.
 | 1 x MAX11131AUI+T (C7457799) | 34.31 | ~170 kS/s at 30 MHz SPI | no stock; TQFN version also none |
 | 1 x ADS7953 | 5.27 | 91 kS/s | meets the minimum only |
 
-Datasheet still to check: full rate at 3.3 V, reference, input drive.
+ADS7953 datasheet check (SLAS605): 1 MS/s at 20 MHz SCLK over the whole
+2.7-5.25 V supply range; 325 ns acquisition, 15 pF input. It needs an external
+reference of 2-3 V (2.5 V nominal) with a 10 uF ceramic at the pin. With the
+multiplexer output tied to the ADC input, source resistance must be 100 ohm or
+less for the 0-Vref range (TI also recommends 50 ohm or less), so each op-amp
+drives its input directly or through a small resistor.
+
+Found on DigiKey (ADC category, 8 to 32 inputs, in stock):
+
+- AD7266BSUZ (TQFP-32): 12 inputs, two converters sampling simultaneously,
+  listed at 2 MS/s with a 2.7-5.25 V supply and an internal 2.5 V reference.
+  One chip could replace both ADS7953. 29.69 NZD at DigiKey; hardly any at LCSC.
+  Datasheet NOT read (analog.com does not answer), and speed is probably lower
+  at 3 V, so it is a candidate only.
+- TPC5120S16-TS7R-S (3PEAK, TSSOP-38): same headline figures as ADS7953 for
+  9.12 NZD. Datasheet and pin compatibility not checked.
 
 ## Op-amp: 3 x TLV9064IDR (SOIC-14)
 
@@ -26,7 +41,8 @@ Datasheet still to check: full rate at 3.3 V, reference, input drive.
 
 C388176, 0.36, 7034 in stock. 10 MHz, 0.5 pA, 0.3 mV offset. Of 67 matches,
 cheaper ones mostly have several mV of offset; faster ones add nothing here,
-because the aperture limits edge speed. Second source: TP2414-SR (C248721).
+because the aperture limits edge speed. Datasheet (SBOS839) check: 0.5 pA bias,
+10 MHz, 6 pF input capacitance in total, input range 0.1 V beyond both rails. Second source: TP2414-SR (C248721).
 
 ## Photodiode: SFH 2704
 
@@ -38,10 +54,14 @@ photodiode up to US$17.63 (597 of 656 parts), filtered to surface mount,
 |---|---|---|---|---|
 | **SFH 2704** | 1.51 | 0.93 | 14150 | cheapest match; 13.4 pF at 0 V |
 | SFH 2704A | 1.51 | 1.19 | 5376 | |
-| VEMD2704 | 1.51 | 1.36 | 11572 | Vishay; second source if the footprint matches (not checked) |
+| VEMD2704 | 1.51 | 1.36 | 11572 | Vishay; 17.6 pF at 0 V, about 0.51 A/W at 660 nm; near-equivalent, see below |
 | VEMD6060X01 | 0.85 | 1.76 | 2490 | below the 1.0 mm width requirement |
 | SFH 2705 | 3.4 | 2.00 | 55773 | |
 | VEMD8080 | 4.5 | 2.36 | 8751 | |
+
+VEMD2704 (datasheet 80304) has the same 2.0 x 1.8 x 0.6 mm body and active
+area. Compare the land patterns and chip offset before treating the two as
+interchangeable on one PCB.
 
 At LCSC, SFH 2704 is C2833005: 0.63 at 10 off, 106 in stock.
 
