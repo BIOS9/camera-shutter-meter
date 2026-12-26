@@ -60,8 +60,9 @@ photodiode up to US$17.63 (597 of 656 parts), filtered to surface mount,
 | VEMD8080 | 4.5 | 2.36 | 8751 | |
 
 VEMD2704 (datasheet 80304) has the same 2.0 x 1.8 x 0.6 mm body and active
-area. Compare the land patterns and chip offset before treating the two as
-interchangeable on one PCB.
+area. Both datasheets recommend the same land pattern (two 1.9 x 0.4 mm pads, 1.0 mm
+apart) and put the chip 0.15 mm off the package centre, with matching polarity
+in the drawings, so one PCB footprint should take either.
 
 At LCSC, SFH 2704 is C2833005: 0.63 at 10 off, 106 in stock.
 
