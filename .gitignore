@@ -1,0 +1,6 @@
+# Downloaded catalogues and API responses
+.cache/
+# API keys
+.env
+result
+__pycache__/
