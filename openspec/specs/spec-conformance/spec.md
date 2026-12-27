@@ -1,10 +1,10 @@
-# Spec Delta
+# spec-conformance Specification
 
 ## Purpose
 
 Detects when a requirement, the files that implement it and the evidence for it have not been compared with each other in their present form.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: SPEC-001 Complete links
 The check SHALL fail unless every requirement in the main specs has a unique ID and names at least one existing implementation file, and every requirement marked verified also names existing evidence.
@@ -27,6 +27,10 @@ The check SHALL fail when the text of a requirement, its implementation files or
 #### Scenario: Only the requirement changes
 - **WHEN** a requirement is edited and its implementation is not
 - **THEN** the check fails and names the requirement and the part that changed
+
+#### Scenario: Ignored file appears
+- **WHEN** a file that git ignores is created in a folder that belongs to a requirement
+- **THEN** the result of the check does not change
 
 #### Scenario: Comparison is recorded
 - **WHEN** the requirement is accepted after a comparison

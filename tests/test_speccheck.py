@@ -157,3 +157,14 @@ def test_pr_reads_git(repo):
     git("add", ".")
     git("commit", "-qm", "record")
     assert pr().returncode == 0
+
+
+def test_ignored_files_do_not_count(repo):
+    edit(repo / "verification/coverage.toml", "tools/lamp.py", "tools")
+    (repo / ".gitignore").write_text("*.tmp\n")
+    subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+    speccheck.accept(repo, ["LAMP-001"])
+    (repo / "tools/state.tmp").write_text("x")
+    assert speccheck.check(repo) == []
+    (repo / "tools/state.py").write_text("x")
+    assert speccheck.check(repo) == ["LAMP-001: implementation changed since the last comparison"]

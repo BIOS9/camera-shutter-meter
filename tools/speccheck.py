@@ -33,8 +33,15 @@ TIMEBOUND = re.compile(r"\b(previously|formerly|no longer|currently|TBD|TODO|pla
 
 
 def files_under(path):
+    """Files at or below path, without those git ignores when path is in a repository."""
     if path.is_file():
         return [path]
+    if not path.is_dir():
+        return []
+    git = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+                         cwd=path, capture_output=True, text=True)
+    if git.returncode == 0:
+        return sorted(p for name in set(git.stdout.split("\0")) if name and (p := path / name).is_file())
     return sorted(p for p in path.rglob("*") if p.is_file() and not SKIP & set(p.parts))
 
 

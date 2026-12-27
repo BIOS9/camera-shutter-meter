@@ -6,7 +6,7 @@ not an independent review.
 | Requirement | Files read | Result |
 |---|---|---|
 | SPEC-001 | `requirements`, `entry_errors`, `check` in tools/speccheck.py | matches |
-| SPEC-002 | `fingerprint`, `check`, `accept` | matches |
+| SPEC-002 | `files_under`, `fingerprint`, `check`, `accept` | mismatch corrected: files ignored by git changed the fingerprint |
 | SPEC-003 | `check`, `IMPLEMENTATION` | matches |
 | SPEC-004 | `pr_errors`, `git_changes` | matches, see limit 1 |
 | SPEC-005 | `check` | matches |

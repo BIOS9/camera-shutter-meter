@@ -13,7 +13,7 @@
 
 - [x] 3.1 Provide all tools and checks from `flake.nix`; its checks build
 - [x] 3.2 Run the checks on GitHub from `.github/workflows/check.yml`; actionlint and zizmor pass
-- [ ] 3.3 Add the ruleset, Renovate configuration and licences; Renovate's validator and `reuse lint` pass
+- [x] 3.3 Add the ruleset, Renovate configuration and licences; Renovate's validator and `reuse lint` pass
 
 ## 4. Documentation
 

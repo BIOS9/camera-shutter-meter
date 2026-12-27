@@ -15,7 +15,10 @@ evidence = [
 [requirements.SPEC-002]
 status = "verified"
 implementation = ["tools/speccheck.py"]
-evidence = ["tests/test_speccheck.py::test_change_on_one_side_fails"]
+evidence = [
+  "tests/test_speccheck.py::test_change_on_one_side_fails",
+  "tests/test_speccheck.py::test_ignored_files_do_not_count",
+]
 
 [requirements.SPEC-003]
 status = "verified"
