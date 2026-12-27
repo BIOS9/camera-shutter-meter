@@ -50,8 +50,8 @@ the shutter is open.
 - The PC finds the 50 % points from the raw samples, so the trigger level does
   not affect accuracy.
 
-Raw samples take about 3.7 kB per ms. Estimated use per shot is 45 kB for the F4
-and 95 kB for a horizontal shutter with 10 ms of travel. The thresholds and
+Raw samples take about 3.7 kB per ms. Estimated use per shot is 45 kB for a
+vertical shutter at 7.3 m/s and 95 kB for a horizontal one with 10 ms of travel. The thresholds and
 times above are starting values to tune on real shutters.
 
 ## Host and portable use
@@ -106,10 +106,10 @@ in use. Scanning both lowers the rate from 167 to about 143 kS/s per sensor.
   sensor's lead, so the port stays general. The same circuit placed near the
   light source can watch for flicker. An OPT101 suits dim light but is slower.
 
-For a built-in flash (mju II, EOS 500), the sensor sits in a black cap over the
+For a flash built into the camera, the sensor sits in a black cap over the
 flash, which also keeps flash light out of the lens. Both ports can start a
 recording, so that a pre-flash or a flash with the shutter closed is not missed,
-and a shot can contain several flashes. Not checked: whether these cameras fire
+and a shot can contain several flashes. Not checked: whether such cameras fire
 normally with the back open and no film.
 
 With the flash port the app can report whether X-sync falls between the first
@@ -132,7 +132,7 @@ JLCPCB's hole limits, tolerances and price for this board are not checked yet.
 ## Resolution needed
 
 About 6 effective bits, not the 10 in [requirements.md](requirements.md).
-An F4 edge lasts about 55 us (est.), so one 6-bit step is 0.9 us, or 0.7 % of
+The fastest curtain edge takes about 55 us to cross an aperture, so one 6-bit step is 0.9 us, or 0.7 % of
 1/8000. The chosen 12-bit ADC leaves room for a weaker signal than expected.
 
 ## Parts and cost

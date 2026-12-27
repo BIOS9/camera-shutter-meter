@@ -46,7 +46,13 @@ Each text must make sense to someone who has only the system it describes.
 - Do not state as fact anything outside the repository that can change, such as prices or stock.
 - How systems work together belongs in `docs/` or in the spec of the whole system.
 
-Archived changes and explorations are dated records and may describe their time.
+Express a limit through the property that causes it. "A curtain edge at 7.3 m/s
+takes 55 us to cross a 0.4 mm hole" holds for any shutter; "a Nikon F4 edge
+takes 55 us" does not explain itself. Name the products a limit was derived
+from once, where it is derived.
+
+Archived changes and explorations are dated, so they may describe their time.
+All the other rules apply to them.
 
 ## Tooling
 

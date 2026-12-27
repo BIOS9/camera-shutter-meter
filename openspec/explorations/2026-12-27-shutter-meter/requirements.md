@@ -3,7 +3,16 @@
 Values marked (est.) are estimates that have not been measured or checked
 against a manual.
 
-## Cameras
+## Shutters to measure
+
+| Property | Limit |
+|---|---|
+| Type | focal plane, vertical or horizontal; leaf |
+| Frame | 24 x 36 mm and half frame (18 x 24 mm) |
+| Shortest exposure | 1/8000 s |
+| Fastest curtain | 7.3 m/s (est.) |
+
+The limits come from this sample of cameras:
 
 | Camera | Shutter | Top speed (est.) | Curtain speed (est.) |
 |---|---|---|---|
@@ -13,13 +22,11 @@ against a manual.
 | Canon Demi EE17 | leaf, half frame | 1/500 | n/a |
 | Olympus mju II Zoom 80 | leaf, automatic | n/a | n/a |
 
-The F4 is the worst case. Half-frame focal plane shutters should also work.
-
 ## Derived
 
-- Aperture over each sensor: 0.4 mm. The F4's slit at 1/8000 is about 0.9 mm
-  (est.), and the aperture must stay well below that.
-- An F4 curtain edge takes about 55 us (est.) to cross the aperture. This, not
+- Aperture over each sensor: 0.4 mm. At 1/8000 s and 7.3 m/s the slit is about
+  0.9 mm wide, and the aperture must stay well below that.
+- A curtain edge at 7.3 m/s takes about 55 us to cross the aperture. This, not
   the electronics, limits edge sharpness.
 - Exposure time is measured between the 50 % points of each sensor's own peak,
   so the signal must be digitised. A fixed comparator threshold is not enough.
@@ -52,7 +59,7 @@ The F4 is the worst case. Half-frame focal plane shutters should also work.
 |---|---|---|
 | Inputs | 11 or more in total | simultaneous sampling |
 | Resolution | 10 effective bits | 12 bit or more |
-| Rate per input | 91 kS/s (5 samples per F4 edge) | 180 kS/s or more (10 per edge) |
+| Rate per input | 91 kS/s (5 samples per 55 us edge) | 180 kS/s or more (10 per edge) |
 | Rate, all 11 inputs | 1 MS/s | 2 MS/s or more |
 | Supply | 3.3 V, or 5 V analog with 3.3 V logic | 3.3 V only |
 | Interface | reachable by the controller at full rate | SPI |
