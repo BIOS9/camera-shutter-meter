@@ -2,8 +2,8 @@
 
 ## 1. Settle the unknowns
 
-- [ ] 1.1 Try jail.nix with the Nix daemon and a flake check; record in design.md whether it meets the spec
-- [ ] 1.2 Try tinyproxy with socat over a Unix socket; a listed host loads, an unlisted one and a direct connection fail
+- [x] 1.1 Try jail.nix with the Nix daemon and a flake check; record in design.md whether it meets the spec
+- [x] 1.2 Try tinyproxy with socat over a Unix socket; a listed host loads, an unlisted one and a direct connection fail
 - [ ] 1.3 Have a person choose the agent's login; record the choice and the hosts it needs in design.md
 
 ## 2. Sandbox
@@ -19,5 +19,5 @@
 
 ## 4. Documentation
 
-- [ ] 4.1 Write `docs/agent-sandbox.md`: start it, log in, push its commits, add a host, known limits, problems
+- [ ] 4.1 Write `docs/agent-sandbox.md`: start it, log in, fetch and push its commits, add a host, known limits, problems
 - [ ] 4.2 State in AGENTS.md that agents work inside the sandbox; all local links resolve

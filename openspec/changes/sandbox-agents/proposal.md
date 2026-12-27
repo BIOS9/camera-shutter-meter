@@ -8,11 +8,11 @@ that, and work that depends on one computer's programs is not reproducible.
 
 ## What Changes
 
-- `nix run .#agent` starts an AI agent in a sandbox that contains the repository,
-  the flake's tools and an otherwise empty home folder.
+- `nix run .#agent` starts an AI agent in a sandbox that contains its own
+  clone of the repository, the flake's tools and an otherwise empty home folder.
 - Network access is limited to a list of hosts kept in the repository.
 - The agent has its own login and holds no GitHub or supplier credentials. A
-  person pushes its commits from outside.
+  person fetches its commits, reviews them and pushes.
 
 ## Capabilities
 

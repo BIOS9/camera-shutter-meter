@@ -14,7 +14,7 @@ The sandbox SHALL provide only programs from the Nix store, and its search path 
 - **THEN** the program does not exist inside the sandbox
 
 ### Requirement: BOX-002 Host files are hidden
-The sandbox SHALL expose no host files except the repository, the agent's own home folder, the Nix store and the sockets for the Nix daemon and the network proxy.
+The sandbox SHALL expose no host files except the agent's clone of the repository, the agent's own home folder, the Nix store and the sockets for the Nix daemon and the network proxy.
 
 #### Scenario: User has credentials in the home folder
 - **WHEN** the user's home folder contains an SSH key
@@ -46,16 +46,16 @@ Programs in the sandbox SHALL be able to connect only to hosts on the list, and 
 - **WHEN** a program in the sandbox adds a host to the list in the repository
 - **THEN** the running sandbox still refuses that host
 
-### Requirement: BOX-005 Repository access
-The sandbox SHALL let the agent edit and commit files in the repository, and SHALL make Git's configuration and hooks read-only.
+### Requirement: BOX-005 Separate clone
+The agent SHALL work in its own clone of the repository, and the sandbox SHALL give no access to the clone it was made from.
 
 #### Scenario: Agent commits
 - **WHEN** the agent edits a file and commits it
-- **THEN** the commit is in the repository outside the sandbox
+- **THEN** a person can fetch the commit from the clone into their own repository
 
-#### Scenario: Agent adds a Git hook
-- **WHEN** a program in the sandbox writes to `.git/hooks` or `.git/config`
-- **THEN** the write fails
+#### Scenario: Agent plants Git settings
+- **WHEN** a program in the sandbox adds commands to the clone's Git configuration and hooks, and a person then fetches from the clone
+- **THEN** none of those commands run
 
 ### Requirement: BOX-006 Separate agent home
 The agent's home folder SHALL persist between runs, SHALL be used for this repository only, and SHALL start empty.
