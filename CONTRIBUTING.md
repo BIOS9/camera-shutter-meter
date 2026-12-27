@@ -8,6 +8,10 @@ including KiCad:
 
     nix develop
 
+Use the tools from this shell and not ones installed on your system, so that
+everyone gets the same result. Anything new the project needs is either added to
+`flake.nix` or stored in the repository.
+
 ## Make a change
 
 Specs in `openspec/specs/` say what the project does, and each change to the
