@@ -5,7 +5,7 @@
   jail,
   agent,
   source,
-  conformance,
+  tests,
 }:
 let
   certs = import "${nixpkgs}/nixos/tests/common/acme/server/snakeoil-certs.nix";
@@ -26,7 +26,7 @@ pkgs.testers.runNixOSTest {
     virtualisation.additionalPaths = [
       nixpkgs.outPath
       jail.outPath
-      conformance.inputDerivation
+      tests.inputDerivation
     ];
     nix.settings.experimental-features = [
       "nix-command"
@@ -34,6 +34,8 @@ pkgs.testers.runNixOSTest {
     ];
     nix.settings.substituters = pkgs.lib.mkForce [ ];
     users.users.alice.isNormalUser = true;
+    users.users.bob.isNormalUser = true;
+    nix.settings.trusted-users = [ "bob" ];
     environment.systemPackages = [
       agent
       pkgs.git
@@ -100,6 +102,9 @@ pkgs.testers.runNixOSTest {
         env = agent("one", "env; cat /proc/[0-9]*/environ | tr '\\0' '\\n'", before=f"GITHUB_TOKEN={SECRET}")
         assert "NIX_REMOTE=daemon" in env
         lacks(env, SECRET)
+        env = agent("one", "tr '\\0' '\\n' < /proc/1/environ", before=f"PATH=$PATH:/{SECRET}")
+        assert "AGENT_DIR=" in env
+        lacks(env, SECRET)
 
     with subtest("BOX-004 listed hosts only"):
         alice("curl -skf https://unlisted.example")
@@ -116,25 +121,33 @@ pkgs.testers.runNixOSTest {
         agent("one", "test $PWD = /work && echo work >> README.md && git commit -qam 'agent work'")
         agent("one", "printf '[core]\\n fsmonitor = \"touch /tmp/PWNED; false\"\\n[uploadpack]\\n packObjectsHook = \"touch /tmp/PWNED; git\"\\n' >> .git/config;"
               " for h in post-checkout reference-transaction post-upload-pack; do printf '#!/bin/sh\\ntouch /tmp/PWNED' > .git/hooks/$h; chmod +x .git/hooks/$h; done")
-        alice(f"git fetch -q {STATE}/one/repo HEAD:refs/heads/agent/one && git log -1 --format=%s agent/one | grep 'agent work'")
+        alice(f"git fetch -q {STATE}/one/commits.bundle HEAD:refs/heads/agent/one && git log -1 --format=%s agent/one | grep 'agent work'")
         alice("git switch -q agent/one && git status && git switch -q main")
         machine.fail("test -e /tmp/PWNED")
         alice(f"git -C {STATE}/one/repo status")
         machine.succeed("test -e /tmp/PWNED")  # the planted command was live
+        alice("git branch private && agent three git branch -a | grep -c private | grep -x 0")
+        machine.succeed(f"test -e {STATE}/three/commits.bundle")
+        out = agent("three", "mv .git old && ln -s /home/alice/repo/.git .git")
+        assert "could not collect" in out, out
+        alice(f"git --git-dir={STATE}/three/repo/.git log -1")  # outside, the link works
+        machine.fail(f"test -e {STATE}/three/commits.bundle")
 
     with subtest("BOX-006 separate agents"):
         agent("one", f"echo {SECRET} > ~/note")
         assert SECRET in agent("one", "cat ~/note")
         alice("agent one sleep 60 >/dev/null 2>&1 & sleep 3")
-        assert agent("two", "ls -A ~ | wc -l").split()[0] == "0"
+        assert agent("two", "ls -A ~ | tr '\\n' ,; echo").splitlines()[0] == ".claude.json,"
         lacks(agent("two", f"grep -rhs {SECRET} /home /work /tmp /run; true"), SECRET)
         lacks(agent("two", "git log --format=%s"), "agent work")
         machine.succeed("pgrep -u alice -x sleep")
+        machine.succeed("pgrep -u alice tinyproxy && pkill -HUP -u alice -f 'agent.py .* one sleep'")
+        machine.wait_until_fails("pgrep -u alice 'tinyproxy|socat|sleep'", timeout=20)
         alice("agent ../one true", ok=False)
 
     with subtest("BOX-008 project checks work"):
-        built = agent("two", "nix build --no-link --print-out-paths -L .#checks.${pkgs.stdenv.hostPlatform.system}.conformance")
-        assert "-conformance" in built
+        built = agent("two", "nix build --no-link --print-out-paths -L .#checks.${pkgs.stdenv.hostPlatform.system}.tests")
+        assert "-tests" in built
 
     with subtest("BOX-009 limited login"):
         assert "token=fake-token" in agent("two", "echo token=$CLAUDE_CODE_OAUTH_TOKEN")
@@ -148,13 +161,27 @@ pkgs.testers.runNixOSTest {
     with subtest("BOX-010 fixed agent settings"):
         settings = "/etc/claude-code/managed-settings.json"
         assert "disableRemoteControl" in agent("two", f"cat {settings}")
-        for attack in [f"echo x > {settings}", "touch /etc/claude-code/more.json", "mkdir /etc/claude-code/managed-settings.d",
-                       "mv /etc /etc2", "unshare -Ur true", "${pkgs.util-linux}/bin/unshare -Urm true"]:
-            agent("two", attack, ok=False)
+        for attack, reason in [
+            (f"echo x > {settings}", "Read-only file system"),
+            ("touch /etc/claude-code/more.json", "Read-only file system"),
+            ("mkdir /etc/claude-code/managed-settings.d", "Read-only file system"),
+            ("mv /etc /etc2", "Read-only file system"),
+            ("${pkgs.util-linux}/bin/unshare -Urm true", "unshare failed"),
+        ]:
+            out = agent("two", attack, ok=False)
+            assert reason in out, out
         assert "disabled by your organization's policy" in agent("two", "timeout 30 claude remote-control; true")
 
     with subtest("BOX-007 no unprotected fallback"):
         agent("two", "echo started > ~/marker; rm ~/marker")
+        # A quotation mark in a path makes the proxy's configuration invalid.
+        machine.succeed("su - alice -c 'mkdir /tmp/a\\\"b'")
+        refused = agent("two", "echo started > ~/marker", ok=False, before="TMPDIR=/tmp/a\\\"b")
+        assert "proxy did not start" in refused and "proxy.log" in refused, refused
+        machine.fail(f"test -e {STATE}/two/home/marker")
+        machine.succeed("su - bob -c 'install -D -m 600 /dev/null " + TOKEN + "'")
+        refused = machine.fail("su - bob -c 'agent two true' 2>&1")
+        assert "trusted-users" in refused, refused
         machine.succeed("sysctl -w user.max_user_namespaces=0")
         refused = agent("two", "echo started > ~/marker", ok=False)
         assert "namespace" in refused, refused

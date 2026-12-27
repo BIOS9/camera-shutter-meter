@@ -71,6 +71,7 @@ pkgs.writeShellApplication {
   name = "agent";
   runtimeInputs = [
     pkgs.git
+    pkgs.nix
     pkgs.socat
     pkgs.tinyproxy
     sandbox

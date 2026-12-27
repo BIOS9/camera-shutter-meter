@@ -75,11 +75,15 @@ that connects only to listed hosts; `tinyproxy` and `socat` are in nixpkgs.
 A list inside the sandbox was rejected, because
 the agent could change it.
 
-### The agent works in its own clone
-A person fetches the agent's commits into their own repository. Sharing one
-repository with read-only Git settings was rejected after the trial: Git can be
-pointed to other settings, and a list of files to protect is never known to be
-complete.
+### The agent works in its own clone and hands over a bundle
+Sharing one repository with read-only Git settings was rejected after the trial:
+Git can be pointed to other settings, and a list of files to protect is never
+known to be complete.
+
+Fetching from the clone was rejected too. No planted command ran in the trial,
+but an agent can replace `.git` with a link to another repository on the host,
+whose commits would then be fetched as the agent's. In the sandbox such a link
+leads nowhere, so the bundle is made there.
 
 ### No GitHub credentials
 The agent commits, and a person fetches and pushes. A token limited to this repository was
@@ -106,6 +110,11 @@ the agent could replace them with links to host files.
 The search path has what an agent needs to edit, commit and run Nix. KiCad and
 the other tools come from `nix develop`, so they are listed in one place only.
 
+### The first-run setup is skipped
+Claude Code's first-run setup stops when it cannot reach `platform.claude.com`,
+which the agent does not need for its work. Listing that host was rejected in
+favour of a file in the new home folder that marks the setup as done.
+
 ### Tests run in a NixOS virtual machine
 nixpkgs' NixOS tests can hold a fake home folder with secrets, a listed host and
 an unlisted host, without the internet. An ordinary Nix build is itself
@@ -122,12 +131,14 @@ sandboxed, which can prevent bubblewrap from creating its namespaces.
   documentation does not say how to revoke it] → keep the host list short, and
   treat the token as one that can leak.
 - [All agents share the limits of one subscription] → accepted.
+- [Evaluating a flake copies its source to the Nix store, which every agent and
+  every user can read] → documented.
 - [Data can be sent to an allowed host] → keep the list short, and give the
   sandbox nothing worth sending.
 - [The agent can edit `flake.nix` and other files that a person then runs] →
   review changes before running them outside the sandbox.
-- [Git run inside the agent's clone can run planted code] → fetch from the clone
-  and never use Git inside it; the documentation says so.
+- [Git run inside the agent's clone can run planted code] → fetch from the bundle
+  and never use Git in the clone; the documentation says so.
 - [`claude-code` has an unfree licence in nixpkgs] → allow that one package by name.
 - [Distributions can restrict unprivileged user namespaces] → fail with a clear
   message, and document the setting.

@@ -9,7 +9,7 @@ that, and work that depends on one computer's programs is not reproducible.
 ## What Changes
 
 - `nix run .#agent -- NAME` starts an AI agent in a sandbox that contains its own
-  clone of the repository, the flake's tools and an otherwise empty home folder.
+  clone of the repository, the flake's tools and an almost empty home folder.
 - Network access is limited to a list of hosts kept in the repository.
 - Several agents can run at once, each with its own clone and home folder.
 - The agent has a token that only works for model requests, and holds no GitHub or supplier credentials. A

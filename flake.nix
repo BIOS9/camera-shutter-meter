@@ -62,7 +62,7 @@
           agent = import ./tests/agent.nix {
             inherit pkgs nixpkgs jail;
             inherit (self.packages.${pkgs.stdenv.hostPlatform.system}) agent;
-            inherit (self.checks.${pkgs.stdenv.hostPlatform.system}) conformance;
+            inherit (self.checks.${pkgs.stdenv.hostPlatform.system}) tests;
             source = self;
           };
           tests = check "tests" [ python ] "pytest -p no:cacheprovider";

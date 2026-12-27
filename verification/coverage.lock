@@ -1,4 +1,54 @@
 {
+  "BOX-001": {
+    "evidence": "4f39ecb7271dc578",
+    "implementation": "a6f35065d3f9b6ac",
+    "requirement": "7c8308b74f8413b2"
+  },
+  "BOX-002": {
+    "evidence": "4f39ecb7271dc578",
+    "implementation": "c6cfdfd582bc07d4",
+    "requirement": "85a9e09d225159f0"
+  },
+  "BOX-003": {
+    "evidence": "4f39ecb7271dc578",
+    "implementation": "c6cfdfd582bc07d4",
+    "requirement": "1d0f69cae2df32be"
+  },
+  "BOX-004": {
+    "evidence": "4f39ecb7271dc578",
+    "implementation": "70107351944be4be",
+    "requirement": "8c79422234643412"
+  },
+  "BOX-005": {
+    "evidence": "4f39ecb7271dc578",
+    "implementation": "c6cfdfd582bc07d4",
+    "requirement": "4c836ef13db0b82a"
+  },
+  "BOX-006": {
+    "evidence": "4f39ecb7271dc578",
+    "implementation": "c6cfdfd582bc07d4",
+    "requirement": "acc2613fa8242ee7"
+  },
+  "BOX-007": {
+    "evidence": "4f39ecb7271dc578",
+    "implementation": "c6cfdfd582bc07d4",
+    "requirement": "1f16e7cffc27fa5c"
+  },
+  "BOX-008": {
+    "evidence": "4f39ecb7271dc578",
+    "implementation": "a6f35065d3f9b6ac",
+    "requirement": "edbfc594e8d8a0c8"
+  },
+  "BOX-009": {
+    "evidence": "4f39ecb7271dc578",
+    "implementation": "c6cfdfd582bc07d4",
+    "requirement": "50631455d50cfc66"
+  },
+  "BOX-010": {
+    "evidence": "4f39ecb7271dc578",
+    "implementation": "3a11265c931242fe",
+    "requirement": "7fff9c75dd895391"
+  },
   "SPEC-001": {
     "evidence": "0563721e5ab7f281",
     "implementation": "0b5d52706213128f",
