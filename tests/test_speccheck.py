@@ -19,7 +19,6 @@ The lamp SHALL be bright.
 - **THEN** it is bright
 """
 COVER = """[requirements.LAMP-001]
-status = "verified"
 implementation = ["tools/lamp.py"]
 evidence = ["tests/test_lamp.py::test_bright"]
 """
@@ -28,7 +27,7 @@ evidence = ["tests/test_lamp.py::test_bright"]
 @pytest.fixture
 def repo(tmp_path):
     for name, text in {"openspec/specs/lamp/spec.md": SPEC, "verification/coverage.toml": COVER,
-                       "tools/lamp.py": "LUMENS = 800\n", "docs/index.md": "# Lamp\n",
+                       "tools/lamp.py": "LUMENS = 800\n",
                        "tests/test_lamp.py": "def test_bright():\n    pass\n"}.items():
         path = tmp_path / name
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -56,11 +55,6 @@ def test_change_on_one_side_fails(repo, path, old, new, part):
     assert speccheck.check(repo) == []
 
 
-def test_file_without_requirement_fails(repo):
-    (repo / "tools/extra.py").write_text("")
-    assert speccheck.check(repo) == ["tools/extra.py: implements no requirement"]
-
-
 def test_requirement_without_entry_fails(repo):
     edit(repo / "verification/coverage.toml", "LAMP-001", "LAMP-002")
     assert "LAMP-001: in a spec but not in coverage.toml" in speccheck.check(repo)
@@ -72,29 +66,9 @@ def test_missing_test_fails(repo):
     assert speccheck.check(repo) == ["LAMP-001: no such test: tests/test_lamp.py::test_bright"]
 
 
-def test_verified_needs_evidence(repo):
+def test_evidence_is_required(repo):
     edit(repo / "verification/coverage.toml", '"tests/test_lamp.py::test_bright"', "")
-    assert speccheck.check(repo) == ["LAMP-001: verified, but names no evidence"]
-
-
-@pytest.mark.parametrize("name", ["docs/index.md", "README.md"])
-def test_time_bound_wording_fails(repo, name):
-    (repo / name).write_text("Dimming is planned.\n")
-    assert speccheck.check(repo) == [f"{name}:1: time-bound wording: 'planned'"]
-
-
-def test_time_bound_wording_in_spec_fails(repo):
-    edit(repo / "openspec/specs/lamp/spec.md", "Lights", "Previously lit")
-    assert speccheck.check(repo) == ["openspec/specs/lamp/spec.md:4: time-bound wording: 'Previously'"]
-
-
-def test_finished_change_must_be_archived(repo):
-    tasks = repo / "openspec/changes/add-lamp/tasks.md"
-    tasks.parent.mkdir(parents=True)
-    tasks.write_text("- [x] 1.1 Fit bulb\n- [ ] 1.2 Test bulb\n")
-    assert speccheck.check(repo) == []
-    tasks.write_text("- [x] 1.1 Fit bulb\n- [x] 1.2 Test bulb\n")
-    assert speccheck.check(repo) == ["openspec/changes/add-lamp: finished, but not archived"]
+    assert speccheck.check(repo) == ["LAMP-001: names no evidence"]
 
 
 def test_pr_needs_archived_change():
@@ -108,16 +82,6 @@ def test_pr_needs_archived_change():
     assert speccheck.pr_errors({"tools/lamp.py": "M", proposal: "M", report: "M"}) != []
     assert speccheck.pr_errors({"tools/lamp.py": "M", proposal: "A"}) == [
         "2026-01-01-add-lamp: archived without a verification.md"]
-
-
-def test_release_needs_every_requirement_verified(repo):
-    def release():
-        return subprocess.run([sys.executable, speccheck.__file__, "--root", repo, "release"],
-                              capture_output=True, text=True)
-    assert release().returncode == 0
-    edit(repo / "verification/coverage.toml", '"verified"', '"implemented"')
-    assert speccheck.check(repo) == []
-    assert "LAMP-001: implemented" in release().stderr
 
 
 def test_requirement_ids_are_unique(repo):

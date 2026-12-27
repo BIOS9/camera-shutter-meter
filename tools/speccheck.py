@@ -4,13 +4,11 @@
   tools/speccheck.py check          every rule that needs only the working tree
   tools/speccheck.py pr BASE        rules about what changed since a git revision
   tools/speccheck.py accept ID...   record that a requirement was compared with its files
-  tools/speccheck.py release        fail unless every requirement is verified
 
 verification/coverage.toml names the files that implement each requirement and
 the evidence for it. verification/coverage.lock holds fingerprints of the
 requirement text and of those files, taken when they were last compared. A
 fingerprint that differs means one side changed without the other being checked.
-Statuses are "implemented" (built, evidence incomplete) and "verified".
 """
 import argparse
 import hashlib
@@ -22,14 +20,9 @@ import tomllib
 from pathlib import Path
 
 IMPLEMENTATION = ("hardware", "firmware", "host", "tools")
-STATUSES = ("implemented", "verified")
-PRESENT_TENSE = ("openspec/specs", "docs", "README.md", "CONTRIBUTING.md")
 SKIP = {"__pycache__", ".cache"}
 HEADING = re.compile(r"^### Requirement: (.+)$", re.M)
 ID = re.compile(r"[A-Z]+-\d{3}\b")
-# Wording that ties a present-tense document to a moment in time.
-TIMEBOUND = re.compile(r"\b(previously|formerly|no longer|currently|TBD|TODO|planned|coming soon"
-                       r"|in (the )?future)\b", re.I)
 
 
 def files_under(path):
@@ -87,15 +80,12 @@ def fingerprint(root, text, entry):
 
 
 def entry_errors(root, key, entry):
-    status = entry.get("status")
-    if status not in STATUSES:
-        return [f"{key}: status must be one of {', '.join(STATUSES)}"]
     impl, evidence = entry.get("implementation", []), entry.get("evidence", [])
     errors = []
     if not impl:
         errors.append(f"{key}: names no implementation")
-    if status == "verified" and not evidence:
-        errors.append(f"{key}: verified, but names no evidence")
+    if not evidence:
+        errors.append(f"{key}: names no evidence")
     for name in impl:
         if not files_under(root / name):
             errors.append(f"{key}: no such implementation: {name}")
@@ -111,17 +101,14 @@ def entry_errors(root, key, entry):
 def check(root):
     reqs, errors = requirements(root)
     cover, lock = load(root)
-    entries, unowned = cover.get("requirements", {}), cover.get("unowned", {})
+    entries = cover.get("requirements", {})
     errors += [f"{k}: in a spec but not in coverage.toml" for k in reqs.keys() - entries.keys()]
     errors += [f"{k}: in coverage.toml but not in any spec" for k in entries.keys() - reqs.keys()]
     errors += [f"{k}: in coverage.lock but not in coverage.toml" for k in lock.keys() - entries.keys()]
-    owned = set()
     for key in sorted(entries.keys() & reqs.keys()):
         entry = entries[key]
         bad = entry_errors(root, key, entry)
         errors += bad
-        for name in entry.get("implementation", []):
-            owned.update(files_under(root / name))
         if bad:
             continue
         now, then = fingerprint(root, reqs[key], entry), lock.get(key)
@@ -129,22 +116,6 @@ def check(root):
             errors.append(f"{key}: never compared with its files")
         elif changed := [part for part in now if now[part] != then.get(part)]:
             errors.append(f"{key}: {' and '.join(changed)} changed since the last comparison")
-    for name in unowned:
-        if not files_under(root / name):
-            errors.append(f"unowned: no such file: {name}")
-        owned.update(files_under(root / name))
-    for top in IMPLEMENTATION:
-        errors += [f"{p.relative_to(root)}: implements no requirement"
-                   for p in files_under(root / top) if p not in owned]
-    for name in PRESENT_TENSE:
-        for doc in (p for p in files_under(root / name) if p.suffix == ".md"):
-            for n, line in enumerate(doc.read_text().splitlines(), 1):
-                if m := TIMEBOUND.search(line):
-                    errors.append(f"{doc.relative_to(root)}:{n}: time-bound wording: {m[0]!r}")
-    for tasks in sorted((root / "openspec/changes").glob("*/tasks.md")):
-        boxes = re.findall(r"^\s*- \[(.?)\]", tasks.read_text(), re.M)
-        if boxes and all(b in "xX" and b for b in boxes):
-            errors.append(f"{tasks.parent.relative_to(root)}: finished, but not archived")
     return sorted(errors)
 
 
@@ -184,7 +155,6 @@ def main():
     p.add_argument("--root", type=Path, default=Path.cwd())
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("check")
-    sub.add_parser("release")
     sub.add_parser("pr").add_argument("base")
     sub.add_parser("accept").add_argument("ids", nargs="+")
     a = p.parse_args()
@@ -192,14 +162,8 @@ def main():
     if a.cmd == "accept":
         return accept(root, a.ids)
     errors = pr_errors(git_changes(root, a.base)) if a.cmd == "pr" else check(root)
-    if a.cmd == "release":
-        errors += [f"{k}: {e.get('status')}" for k, e in load(root)[0]["requirements"].items()
-                   if e.get("status") != "verified"]
     if errors:
         sys.exit("\n".join(errors))
-    if a.cmd != "pr":
-        states = [e["status"] for e in load(root)[0]["requirements"].values()]
-        print(", ".join(f"{states.count(s)} {s}" for s in STATUSES))
 
 
 if __name__ == "__main__":

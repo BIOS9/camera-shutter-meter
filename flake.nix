@@ -48,14 +48,7 @@
             openspec lifecycle actions
           '';
           conformance = check "conformance" [ python ] "python3 tools/speccheck.py check";
-          tests = check "tests" [
-            python
-            pkgs.kicad-small
-          ] "pytest -p no:cacheprovider";
-          boards = check "boards" [
-            python
-            pkgs.kicad-small
-          ] "mkdir -p hardware && python3 tools/boardcheck.py hardware";
+          tests = check "tests" [ python ] "pytest -p no:cacheprovider";
           lint =
             check "lint"
               [

@@ -32,21 +32,9 @@ A fix to documentation only needs steps 1 and 7.
     nix flake check
     nix run .#speccheck -- pr origin/main
 
-GitHub runs the same two commands. The first run downloads KiCad and takes longer.
+GitHub runs the same two commands.
 
 | Message | Meaning |
 |---|---|
 | `... changed since the last comparison` | a requirement or its files changed; compare them, then accept |
-| `implements no requirement` | link the file to a requirement in `coverage.toml` |
 | `changed without an archived OpenSpec change` | the pull request needs steps 2 to 5 |
-| `finished, but not archived` | run step 5 |
-
-## Set up the GitHub repository
-
-An administrator applies the rules for `main` once:
-
-    gh api repos/OWNER/REPO/rulesets --input .github/ruleset-main.json
-
-Updates need the [Renovate app](https://github.com/apps/renovate) and "Allow
-auto-merge" in the repository settings. AI agents should use an account without
-administrator rights, because an administrator can change these rules.

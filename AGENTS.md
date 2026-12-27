@@ -55,7 +55,7 @@ add shell scripts; inline commands in the flake and workflows stay short and fre
 
 ## Evidence
 
-- Mark a requirement `verified` only when its evidence covers every scenario.
+- Evidence covers every scenario of its requirement.
 - A second agent's opinion is a review, not evidence. Evidence is a test, a
   simulation, a measurement or a cited datasheet.
 - Test each check with an input that must fail, and assert the reason for the failure.

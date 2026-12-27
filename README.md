@@ -29,6 +29,6 @@ anything or connect it to a camera. The licences provide no warranty.
 
 ## Licence
 
-Code is under AGPL-3.0-or-later, hardware under CERN-OHL-S-2.0 and documentation
-under CC-BY-SA-4.0. If you distribute a modified version, share it under the same terms.
+Code is under AGPL-3.0-or-later, the hardware design, including its research notes,
+under CERN-OHL-S-2.0 and other documentation under CC-BY-SA-4.0. If you distribute a modified version, share it under the same terms.
 The texts are in [LICENSES](LICENSES).

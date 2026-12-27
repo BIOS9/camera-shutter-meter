@@ -1,47 +1,17 @@
 {
-  "BOARD-001": {
-    "evidence": "8da08e7b155b47f2",
-    "implementation": "9e21e118317e83ea",
-    "requirement": "9f55cb04830a411a"
-  },
-  "BOARD-002": {
-    "evidence": "8c2f29a5fbfa9dfe",
-    "implementation": "9e21e118317e83ea",
-    "requirement": "c7e3ec5ffdbfba56"
-  },
   "SPEC-001": {
-    "evidence": "bdaf06b424de3119",
-    "implementation": "204631c322ed5167",
-    "requirement": "9da8bf5799f17cbc"
+    "evidence": "0563721e5ab7f281",
+    "implementation": "0b5d52706213128f",
+    "requirement": "7a4c08496bb24be3"
   },
   "SPEC-002": {
-    "evidence": "bdaf06b424de3119",
-    "implementation": "204631c322ed5167",
+    "evidence": "0563721e5ab7f281",
+    "implementation": "0b5d52706213128f",
     "requirement": "9cc1673afbfbdefa"
   },
-  "SPEC-003": {
-    "evidence": "bdaf06b424de3119",
-    "implementation": "204631c322ed5167",
-    "requirement": "d9cc3ce2bb0077d8"
-  },
   "SPEC-004": {
-    "evidence": "bdaf06b424de3119",
-    "implementation": "204631c322ed5167",
+    "evidence": "0563721e5ab7f281",
+    "implementation": "0b5d52706213128f",
     "requirement": "c8e0ad11c8feb893"
-  },
-  "SPEC-005": {
-    "evidence": "bdaf06b424de3119",
-    "implementation": "204631c322ed5167",
-    "requirement": "f534718097c4c200"
-  },
-  "SPEC-006": {
-    "evidence": "bdaf06b424de3119",
-    "implementation": "204631c322ed5167",
-    "requirement": "e69d8605b3cab3c8"
-  },
-  "SPEC-007": {
-    "evidence": "bdaf06b424de3119",
-    "implementation": "204631c322ed5167",
-    "requirement": "afe824db754e8753"
   }
 }

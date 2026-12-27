@@ -11,7 +11,7 @@ SPDX-FileCopyrightText = "2026 BIOS9"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 
 [[annotations]]
-path = ["hardware/**", "tests/fixtures/**"]
+path = ["hardware/**", "openspec/explorations/2026-12-27-shutter-meter/**"]
 SPDX-FileCopyrightText = "2026 BIOS9"
 SPDX-License-Identifier = "CERN-OHL-S-2.0"
 
