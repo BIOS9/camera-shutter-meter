@@ -77,8 +77,12 @@
         default = pkgs.mkShellNoCC {
           packages = [
             (pkgs.python3.withPackages (p: [ p.pytest ]))
+            pkgs.gh
+            pkgs.git
             pkgs.kicad
+            pkgs.libfaketime
             pkgs.ngspice
+            pkgs.nixfmt
             pkgs.openspec
             pkgs.p7zip
             pkgs.ruff
