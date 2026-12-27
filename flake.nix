@@ -2,9 +2,14 @@
   description = "Camera shutter meter: tools and checks";
 
   inputs.nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
+  inputs.jail.url = "sourcehut:~alexdavid/jail.nix";
 
   outputs =
-    { self, nixpkgs }:
+    {
+      self,
+      nixpkgs,
+      jail,
+    }:
     let
       forEachSystem =
         f:
@@ -20,6 +25,13 @@
           name = "speccheck";
           runtimeInputs = [ pkgs.git ];
           text = ''exec ${pkgs.lib.getExe pkgs.python3} ${./tools/speccheck.py} "$@"'';
+        };
+        agent = import ./tools/agent {
+          inherit jail;
+          pkgs = import nixpkgs {
+            inherit (pkgs.stdenv.hostPlatform) system;
+            config.allowUnfreePredicate = p: nixpkgs.lib.getName p == "claude-code";
+          };
         };
       });
 
@@ -47,6 +59,12 @@
           conformance = check "conformance" [
             self.packages.${pkgs.stdenv.hostPlatform.system}.speccheck
           ] "speccheck check";
+          agent = import ./tests/agent.nix {
+            inherit pkgs nixpkgs jail;
+            inherit (self.packages.${pkgs.stdenv.hostPlatform.system}) agent;
+            inherit (self.checks.${pkgs.stdenv.hostPlatform.system}) conformance;
+            source = self;
+          };
           tests = check "tests" [ python ] "pytest -p no:cacheprovider";
           lint =
             check "lint"
@@ -62,7 +80,7 @@
               ]
               ''
                 ruff check --no-cache .
-                nixfmt --check flake.nix
+                nixfmt --check flake.nix tools/agent/default.nix tests/agent.nix
                 actionlint .github/workflows/*.yml
                 zizmor --offline .github/workflows
                 gitleaks dir --no-banner --redact .

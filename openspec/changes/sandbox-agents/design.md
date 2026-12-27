@@ -96,6 +96,16 @@ The name selects a clone and a home folder, so several features can be worked on
 at once without conflicts. Git worktrees were rejected, because they share one
 `.git` folder.
 
+### The agent cannot replace its settings
+The root of the sandbox is read-only and new user namespaces are turned off.
+Otherwise the agent could rename `/etc`, or mount over it, and supply its own.
+jail.nix's `fake-passwd` was rejected: it keeps files in the home folder, where
+the agent could replace them with links to host files.
+
+### Few programs on the search path
+The search path has what an agent needs to edit, commit and run Nix. KiCad and
+the other tools come from `nix develop`, so they are listed in one place only.
+
 ### Tests run in a NixOS virtual machine
 nixpkgs' NixOS tests can hold a fake home folder with secrets, a listed host and
 an unlisted host, without the internet. An ordinary Nix build is itself
@@ -103,6 +113,8 @@ sandboxed, which can prevent bubblewrap from creating its namespaces.
 
 ## Risks / Trade-offs
 
+- [The sandbox has no controlling terminal, which stops it from typing into the
+  person's terminal] → programs inside are not told when the window is resized.
 - [The Nix daemon runs outside and downloads what a build asks for, so a build
   could carry data out] → accepted and documented; removing the daemon would
   prevent building.

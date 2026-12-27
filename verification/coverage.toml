@@ -24,3 +24,43 @@ evidence = [
   "tests/test_speccheck.py::test_pr_needs_archived_change",
   "tests/test_speccheck.py::test_pr_reads_git",
 ]
+
+[requirements.BOX-001]
+implementation = ["tools/agent/default.nix"]
+evidence = ["tests/agent.nix"]
+
+[requirements.BOX-002]
+implementation = ["tools/agent/default.nix", "tools/agent/agent.py"]
+evidence = ["tests/agent.nix"]
+
+[requirements.BOX-003]
+implementation = ["tools/agent/default.nix", "tools/agent/agent.py"]
+evidence = ["tests/agent.nix"]
+
+[requirements.BOX-004]
+implementation = ["tools/agent/default.nix", "tools/agent/agent.py", "tools/agent/hosts.txt"]
+evidence = ["tests/agent.nix"]
+
+[requirements.BOX-005]
+implementation = ["tools/agent/default.nix", "tools/agent/agent.py"]
+evidence = ["tests/agent.nix"]
+
+[requirements.BOX-006]
+implementation = ["tools/agent/default.nix", "tools/agent/agent.py"]
+evidence = ["tests/agent.nix"]
+
+[requirements.BOX-007]
+implementation = ["tools/agent/default.nix", "tools/agent/agent.py"]
+evidence = ["tests/agent.nix"]
+
+[requirements.BOX-008]
+implementation = ["tools/agent/default.nix"]
+evidence = ["tests/agent.nix"]
+
+[requirements.BOX-009]
+implementation = ["tools/agent/default.nix", "tools/agent/agent.py"]
+evidence = ["tests/agent.nix"]
+
+[requirements.BOX-010]
+implementation = ["tools/agent/default.nix", "tools/agent/managed-settings.json"]
+evidence = ["tests/agent.nix"]

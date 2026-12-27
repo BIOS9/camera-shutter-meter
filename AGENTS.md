@@ -7,6 +7,10 @@ Humans start at [README.md](README.md). These rules are for agents.
 This repository follows OpenSpec; its workflows are in `.agents/skills/`. Tools
 come from the flake: run commands inside `nix develop`.
 
+Work inside the [sandbox](docs/agent-sandbox.md), where the repository is at
+`/work`. Commit there; a person fetches, reviews and pushes the commits, and opens
+the pull request. Do not ask for credentials or try to get around a refused host.
+
 1. Propose a change. Stop for a human to review it before implementing.
 2. If the implementation needs to differ from the spec, edit the spec first.
 3. Write the check that proves a requirement, then the implementation, then the docs.
@@ -16,7 +20,7 @@ come from the flake: run commands inside `nix develop`.
 6. For each affected requirement, read it next to its files, then run
    `tools/speccheck.py accept ID`. Accepting states that you compared them; never
    run it only to make the check pass.
-7. Run `nix flake check`, then open a pull request.
+7. Run `nix flake check`.
 
 A human approves schematics, layouts, orders and the first power-up of a board.
 Never place an order, merge a pull request or change repository rules.

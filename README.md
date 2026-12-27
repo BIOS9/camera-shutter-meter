@@ -24,6 +24,7 @@ anything or connect it to a camera. The licences provide no warranty.
 
 - [How it works](docs/how-it-works.md): the measurement, explained
 - [Searching for parts](docs/part-search.md): using the part search tools
+- [Running an AI agent](docs/agent-sandbox.md): the sandbox agents work in
 - [Contributing](CONTRIBUTING.md): set up, make a change, run the checks
 - [Research](openspec/explorations/2026-12-27-shutter-meter/README.md): parts, costs and design choices
 
