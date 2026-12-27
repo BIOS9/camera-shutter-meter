@@ -1,20 +1,26 @@
 # Camera shutter meter
 
-Measures the shutters of film cameras during repair: exposure time at several
-points in the frame, curtain travel, evenness, tilt, bounce and flash sync.
+An instrument for people who repair film cameras. It measures what a shutter
+really does: exposure time at several points in the frame, curtain travel,
+evenness, bounce and flash sync.
 
-A sensor board sits at the film plane, a steady light shines through the open
-lens mount, and light at each sensor is digitised and streamed to a PC.
+Eleven light sensors sit where the film would be, and a steady light shines
+through the open lens mount. Each sensor's light level is recorded while the
+shutter fires, and a computer works out the timing from the recordings.
 
-- [docs/requirements.md](docs/requirements.md): what each part must do, and why
-- [docs/design.md](docs/design.md): the current design and open questions
-- [docs/parts.md](docs/parts.md): part search results and picks
-- [docs/budget.md](docs/budget.md): cheaper version, with parts list and alternatives
-- `tools/parts.py`: offline parametric search; run `--fetch` once first
-- `tools/digikey.py`, `tools/mouser.py`: supplier API clients
+**There is no board, firmware or app in this repository, so it cannot be built
+or used as an instrument.** It contains the research behind the design and the
+tools that check the work.
 
-API keys live outside the repository, in `~/.config/camera-shutter-meter/`
-(`digikey_client_id.txt`, `digikey_client_secret.txt`, `mouser_api_key.txt`).
-Never put them in this directory.
+## Find your way
 
-Status: choosing parts. Nothing has been built or ordered from this repository.
+- [How it works](docs/how-it-works.md): the measurement, explained
+- [Searching for parts](docs/part-search.md): using the part search tools
+- [Contributing](CONTRIBUTING.md): set up, make a change, run the checks
+- [Research](openspec/explorations/2026-12-27-shutter-meter/README.md): parts, costs and design choices
+
+## Licence
+
+Code is under AGPL-3.0-or-later, hardware under CERN-OHL-S-2.0 and documentation
+under CC-BY-SA-4.0. If you distribute a modified version, share it under the same terms.
+The texts are in [LICENSES](LICENSES).

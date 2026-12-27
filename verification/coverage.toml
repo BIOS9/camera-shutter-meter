@@ -1,0 +1,71 @@
+# Links each requirement to the files that implement it and the evidence for it.
+# After comparing a requirement with its files: tools/speccheck.py accept ID
+
+[requirements.SPEC-001]
+status = "verified"
+implementation = ["tools/speccheck.py"]
+evidence = [
+  "tests/test_speccheck.py::test_requirement_without_entry_fails",
+  "tests/test_speccheck.py::test_requirement_ids_are_unique",
+  "tests/test_speccheck.py::test_missing_files_fail",
+  "tests/test_speccheck.py::test_missing_test_fails",
+  "tests/test_speccheck.py::test_verified_needs_evidence",
+]
+
+[requirements.SPEC-002]
+status = "verified"
+implementation = ["tools/speccheck.py"]
+evidence = ["tests/test_speccheck.py::test_change_on_one_side_fails"]
+
+[requirements.SPEC-003]
+status = "verified"
+implementation = ["tools/speccheck.py"]
+evidence = ["tests/test_speccheck.py::test_file_without_requirement_fails"]
+
+[requirements.SPEC-004]
+status = "verified"
+implementation = ["tools/speccheck.py"]
+evidence = [
+  "tests/test_speccheck.py::test_pr_needs_archived_change",
+  "tests/test_speccheck.py::test_pr_reads_git",
+]
+
+[requirements.SPEC-005]
+status = "verified"
+implementation = ["tools/speccheck.py"]
+evidence = ["tests/test_speccheck.py::test_finished_change_must_be_archived"]
+
+[requirements.SPEC-006]
+status = "verified"
+implementation = ["tools/speccheck.py"]
+evidence = [
+  "tests/test_speccheck.py::test_time_bound_wording_fails",
+  "tests/test_speccheck.py::test_time_bound_wording_in_spec_fails",
+]
+
+[requirements.SPEC-007]
+status = "verified"
+implementation = ["tools/speccheck.py"]
+evidence = ["tests/test_speccheck.py::test_release_needs_every_requirement_verified"]
+
+[requirements.BOARD-001]
+status = "verified"
+implementation = ["tools/boardcheck.py"]
+evidence = [
+  "tests/test_boardcheck.py::test_reports_the_fault",
+  "tests/test_boardcheck.py::test_compares_board_with_schematic",
+  "tests/test_boardcheck.py::test_finds_boards_and_top_sheets",
+  "tests/test_boardcheck.py::test_exit_status",
+  "tests/fixtures",
+]
+
+[requirements.BOARD-002]
+status = "verified"
+implementation = ["tools/boardcheck.py"]
+evidence = ["tests/test_boardcheck.py::test_unreadable_board_is_an_error"]
+
+# Files without a requirement, and why.
+[unowned]
+"tools/parts.py" = "part research aid, not part of the instrument or its checks"
+"tools/digikey.py" = "part research aid, not part of the instrument or its checks"
+"tools/mouser.py" = "part research aid, not part of the instrument or its checks"

@@ -1,0 +1,48 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  AGENTS.md holds the working rules of this repository; they apply to every artifact.
+  Main specs describe only what exists in the repository. Requirements for
+  something unbuilt live in the change that builds it.
+  openspec/explorations/ is dated research: source material, never a contract.
+
+rules:
+  proposal:
+    - One intent, stated in one sentence. Split anything larger.
+  specs:
+    - "Start every requirement name with a stable ID, for example `### Requirement: AFE-001 Bandwidth`. Never reuse or renumber an ID."
+    - State a number with a unit and limits wherever a value can be measured, and say where the number comes from.
+    - Mark estimates as estimates.
+    - Write in the present tense, without history, plans, prices or stock levels.
+    - Describe the system named by the spec. Mention another system only through the interface between them.
+  design:
+    - Record rejected alternatives and the reason for each.
+    - Cite datasheets by document number and revision.
+  tasks:
+    - Write the check that proves a requirement before the implementation it checks.
+    - Include updating docs/ wherever a user would notice the change.
+    - Include updating verification/coverage.toml.
+
+operations:
+  apply:
+    guidance:
+      - Correct the delta spec before the implementation when the two need to differ.
+  archive:
+    guidance:
+      - Archive on the branch, in the pull request that contains the implementation.
+      - After the main specs are updated, compare each affected requirement with its files, then run `tools/speccheck.py accept` for those IDs.
+
+lifecycle:
+  actions:
+    verify-against-spec:
+      title: Compare the implementation with the specs
+      instructions: |
+        Run the openspec-verify-change workflow, preferably in a session that did
+        not write the implementation. Save its report as verification.md in the
+        change folder, listing for each requirement the files read and the result.
+        Resolve every CRITICAL issue and answer every WARNING before archiving.
+  triggers:
+    - on: change.archive.before
+      action: verify-against-spec
+      mode: auto
