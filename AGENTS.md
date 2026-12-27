@@ -59,6 +59,23 @@ All the other rules apply to them.
 Use a feature of an existing tool first, then Nix, then Python with tests. Do not
 add shell scripts; inline commands in the flake and workflows stay short and free of logic.
 
+## Reproducibility
+
+These rules have no exceptions. The same commit gives the same bytes on any machine.
+
+- Nix is the only program taken from the host. Run everything else, including
+  Git, Python and KiCad, from the flake: `nix develop --ignore-environment -c COMMAND`,
+  or `nix shell --inputs-from . nixpkgs#NAME` for a tool the shell lacks.
+  Plain `nix run nixpkgs#NAME` is not locked.
+- Vendor every tool, plugin, library, symbol, footprint, model and other asset
+  the project depends on, or lock it by version and hash. Record the source and
+  licence of vendored files. A datasheet is cited by document number, revision and hash.
+- Build every output that leaves the repository as a flake package. Its content
+  must not depend on time, time zone, locale, host name, path, network or random values.
+- Prove it: `nix build --rebuild .#NAME` builds a package again and fails if the result differs.
+- KiCad writes the local time into its exports and ignores `SOURCE_DATE_EPOCH`.
+  Run it under `faketime` with a fixed time and `TZ=UTC`.
+
 ## Evidence
 
 - Evidence covers every scenario of its requirement.
