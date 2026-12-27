@@ -1,0 +1,17 @@
+{
+  "SPEC-001": {
+    "evidence": "0563721e5ab7f281",
+    "implementation": "0b5d52706213128f",
+    "requirement": "7a4c08496bb24be3"
+  },
+  "SPEC-002": {
+    "evidence": "0563721e5ab7f281",
+    "implementation": "0b5d52706213128f",
+    "requirement": "9cc1673afbfbdefa"
+  },
+  "SPEC-004": {
+    "evidence": "0563721e5ab7f281",
+    "implementation": "0b5d52706213128f",
+    "requirement": "c8e0ad11c8feb893"
+  }
+}

@@ -1,0 +1,67 @@
+# Working rules
+
+Humans start at [README.md](README.md). These rules are for agents.
+
+## Process
+
+This repository follows OpenSpec; its workflows are in `.agents/skills/`. Tools
+come from the flake: run commands inside `nix develop`.
+
+1. Propose a change. Stop for a human to review it before implementing.
+2. If the implementation needs to differ from the spec, edit the spec first.
+3. Write the check that proves a requirement, then the implementation, then the docs.
+4. Have the implementation compared with the specs and save the report as
+   `verification.md` in the change. Prefer a session that did not write the implementation.
+5. Archive the change on the same branch.
+6. For each affected requirement, read it next to its files, then run
+   `tools/speccheck.py accept ID`. Accepting states that you compared them; never
+   run it only to make the check pass.
+7. Run `nix flake check`, then open a pull request.
+
+A human approves schematics, layouts, orders and the first power-up of a board.
+Never place an order, merge a pull request or change repository rules.
+
+## Where things go
+
+| Content | Place |
+|---|---|
+| What the system does | `openspec/specs/`, only for things that exist |
+| Why it is that way, rejected options | `design.md` of the change |
+| Dated research | `openspec/explorations/` |
+| Links from requirements to files and evidence | `verification/coverage.toml` |
+| How a person uses or builds it | `docs/` |
+
+## Writing comments, specs and docs
+
+Each text must make sense to someone who has only the system it describes.
+
+- Describe the interface, not the occasion for the work. For an Ethernet driver
+  written because a user owns a certain router:
+  - Bad: "IP stack so this device can connect to a Mikrotik RB2011"
+  - Good: "IPv4 over 10/100 Mbit/s Ethernet"
+- Name another system only where the interface to it is the subject, or where
+  leaving it out would hide a constraint. State that constraint.
+  - Good: "Waits 2 us after chip select: the ADC ignores earlier clock edges"
+- Do not mention conversations, requests, earlier versions or intentions.
+- Do not state as fact anything outside the repository that can change, such as prices or stock.
+- How systems work together belongs in `docs/` or in the spec of the whole system.
+
+Express a limit through the property that causes it. "A curtain edge at 7.3 m/s
+takes 55 us to cross a 0.4 mm hole" holds for any shutter; "a Nikon F4 edge
+takes 55 us" does not explain itself. Name the products a limit was derived
+from once, where it is derived.
+
+Archived changes and explorations are dated, so they may describe their time.
+All the other rules apply to them.
+
+## Tooling
+
+Use a feature of an existing tool first, then Nix, then Python with tests. Do not
+add shell scripts; inline commands in the flake and workflows stay short and free of logic.
+
+## Evidence
+
+- Evidence covers every scenario of its requirement.
+- A second agent's opinion is a review, not evidence. Evidence is a test, a
+  simulation, a measurement or a cited datasheet.
+- Test each check with an input that must fail, and assert the reason for the failure.

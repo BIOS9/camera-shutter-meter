@@ -1,0 +1,26 @@
+# Links each requirement to the files that implement it and the evidence for it.
+# After comparing a requirement with its files: tools/speccheck.py accept ID
+
+[requirements.SPEC-001]
+implementation = ["tools/speccheck.py"]
+evidence = [
+  "tests/test_speccheck.py::test_requirement_without_entry_fails",
+  "tests/test_speccheck.py::test_requirement_ids_are_unique",
+  "tests/test_speccheck.py::test_missing_files_fail",
+  "tests/test_speccheck.py::test_missing_test_fails",
+  "tests/test_speccheck.py::test_evidence_is_required",
+]
+
+[requirements.SPEC-002]
+implementation = ["tools/speccheck.py"]
+evidence = [
+  "tests/test_speccheck.py::test_change_on_one_side_fails",
+  "tests/test_speccheck.py::test_ignored_files_do_not_count",
+]
+
+[requirements.SPEC-004]
+implementation = ["tools/speccheck.py"]
+evidence = [
+  "tests/test_speccheck.py::test_pr_needs_archived_change",
+  "tests/test_speccheck.py::test_pr_reads_git",
+]

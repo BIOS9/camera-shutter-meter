@@ -1,0 +1,52 @@
+# spec-conformance Specification
+
+## Purpose
+
+Detects when a requirement, the files that implement it and the evidence for it have not been compared with each other in their present form.
+
+## Requirements
+
+### Requirement: SPEC-001 Complete links
+The check SHALL fail unless every requirement in the main specs has a unique ID and names at least one existing implementation file and existing evidence.
+
+#### Scenario: Requirement without a link
+- **WHEN** a main spec contains a requirement that has no coverage entry
+- **THEN** the check fails and names the requirement
+
+#### Scenario: Requirement without evidence
+- **WHEN** a coverage entry names no evidence
+- **THEN** the check fails and names the requirement
+
+#### Scenario: Evidence test does not exist
+- **WHEN** a coverage entry names a test function that is not in the named file
+- **THEN** the check fails and names the test
+
+### Requirement: SPEC-002 Stale comparison
+The check SHALL fail when the text of a requirement, its implementation files or its evidence files differ from those recorded at the last comparison.
+
+#### Scenario: Only the implementation changes
+- **WHEN** an implementation file is edited and its requirement is not
+- **THEN** the check fails and names the requirement and the part that changed
+
+#### Scenario: Only the requirement changes
+- **WHEN** a requirement is edited and its implementation is not
+- **THEN** the check fails and names the requirement and the part that changed
+
+#### Scenario: Ignored file appears
+- **WHEN** a file that git ignores is created in a folder that belongs to a requirement
+- **THEN** the result of the check does not change
+
+#### Scenario: Comparison is recorded
+- **WHEN** the requirement is accepted after a comparison
+- **THEN** the check passes
+
+### Requirement: SPEC-004 Changes carry their record
+The pull request check SHALL fail when implementation files or main specs change without a newly archived OpenSpec change that contains a written verification report.
+
+#### Scenario: Implementation changes alone
+- **WHEN** a pull request edits a file under `tools/` and archives no change
+- **THEN** the check fails and names the file
+
+#### Scenario: Report is missing
+- **WHEN** a pull request archives a change that has no `verification.md`
+- **THEN** the check fails and names the change
