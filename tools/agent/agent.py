@@ -134,8 +134,7 @@ def main():
         try:
             # Programs in the sandbox can read the environment bubblewrap was started with.
             command = Path(shutil.which("agent-sandbox"))
-            env = {"PATH": str(command.parent), "HOME": "/home/agent", "AGENT_DIR": str(folder),
-                   "AGENT_RUN": tmp, "AGENT_TOKEN": str(token),
+            env = {"AGENT_DIR": str(folder), "AGENT_RUN": tmp, "AGENT_TOKEN": str(token),
                    "LANG": os.environ.get("LANG", "C.UTF-8"), "TERM": os.environ.get("TERM", "dumb")}
             sandbox = {"args": [command], "env": env}
             try:

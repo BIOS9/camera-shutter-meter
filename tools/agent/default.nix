@@ -1,5 +1,5 @@
 # The `agent` command: agent.py prepares the folders and the proxy, then starts the sandbox.
-{ pkgs, jail }:
+{ pkgs }:
 let
   # Runs inside the sandbox: gives programs a local port that leads to the proxy.
   entry = pkgs.writeShellScriptBin "entry" ''
@@ -17,55 +17,61 @@ let
     "managed-settings.json" = ./managed-settings.json;
   };
 
-  sandbox =
-    jail.lib.extend
-      {
-        inherit pkgs;
-        # The default fake-passwd is left out: it keeps its files in the home folder,
-        # where the agent could replace them with links to host files.
-        basePermissions = c: [ c.base ];
-      }
-      "agent-sandbox"
-      entry
-      (
-        c: with c; [
-          (add-pkg-deps (
-            with pkgs;
-            [
-              bashInteractive
-              claude-code
-              curl
-              diffutils
-              findutils
-              gawk
-              git
-              gnugrep
-              gnused
-              nix
-              ripgrep
-              socat
-            ]
-          ))
-          (readonly "/nix/store")
-          (readonly "/nix/var/nix/daemon-socket")
-          (rw-bind (noescape ''"$AGENT_DIR/repo"'') "/work")
-          (rw-bind (noescape ''"$AGENT_DIR/home"'') "/home/agent")
-          (rw-bind (noescape ''"$AGENT_RUN/egress.sock"'') "/run/egress.sock")
-          (ro-bind (noescape ''"$AGENT_RUN/passwd"'') "/etc/passwd")
-          (ro-bind (noescape ''"$AGENT_RUN/group"'') "/etc/group")
-          (ro-bind (noescape ''"$AGENT_TOKEN"'') "/run/token")
-          (ro-bind "${settings}" "/etc/claude-code")
-          (set-env "HTTPS_PROXY" "http://127.0.0.1:8888")
-          (set-env "https_proxy" "http://127.0.0.1:8888")
-          (set-env "NIX_REMOTE" "daemon")
-          (set-env "NIX_CONFIG" "experimental-features = nix-command flakes")
-          (set-env "SSL_CERT_FILE" "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt")
-          # Without these two, the agent could rename /etc or mount over it to replace the settings.
-          # The root becomes read-only only after everything is mounted, so this stays last.
-          (unsafe-add-raw-args "--disable-userns")
-          (unsafe-add-raw-args "--chdir /work --remount-ro /")
-        ]
-      );
+  path = pkgs.lib.makeBinPath (
+    with pkgs;
+    [
+      bashInteractive
+      claude-code
+      coreutils
+      curl
+      diffutils
+      findutils
+      gawk
+      git
+      gnugrep
+      gnused
+      nix
+      ripgrep
+      socat
+    ]
+  );
+
+  # agent.py sets the AGENT_ variables, LANG and TERM.
+  sandbox = pkgs.writeShellScriptBin "agent-sandbox" ''
+    args=(
+      --unshare-user --unshare-ipc --unshare-pid --unshare-net --unshare-uts --unshare-cgroup
+      --new-session --die-with-parent
+      --proc /proc --dev /dev --tmpfs /tmp
+
+      --ro-bind /nix/store /nix/store
+      --ro-bind /nix/var/nix/daemon-socket /nix/var/nix/daemon-socket
+      --ro-bind ${pkgs.bash}/bin/sh /bin/sh
+      --ro-bind ${settings} /etc/claude-code
+      --ro-bind "$AGENT_RUN/passwd" /etc/passwd
+      --ro-bind "$AGENT_RUN/group" /etc/group
+      --ro-bind "$AGENT_TOKEN" /run/token
+      --bind "$AGENT_RUN/egress.sock" /run/egress.sock
+      --bind "$AGENT_DIR/home" /home/agent
+      --bind "$AGENT_DIR/repo" /work --chdir /work
+
+      --clearenv
+      --setenv PATH ${path}:/bin
+      --setenv HOME /home/agent
+      --setenv LANG "$LANG"
+      --setenv TERM "$TERM"
+      --setenv HTTPS_PROXY http://127.0.0.1:8888
+      --setenv https_proxy http://127.0.0.1:8888
+      --setenv NIX_REMOTE daemon
+      --setenv NIX_CONFIG "experimental-features = nix-command flakes"
+      --setenv SSL_CERT_FILE ${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt
+
+      # Without these two, the agent could rename /etc or mount over it to replace the settings.
+      # The root becomes read-only only after everything is mounted, so this stays last.
+      --disable-userns
+      --remount-ro /
+    )
+    exec ${pkgs.lib.getExe pkgs.bubblewrap} "''${args[@]}" -- ${pkgs.lib.getExe entry} "$@"
+  '';
 in
 pkgs.writeShellApplication {
   name = "agent";

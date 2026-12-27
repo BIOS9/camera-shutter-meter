@@ -2,7 +2,6 @@
 {
   pkgs,
   nixpkgs,
-  jail,
   agent,
   source,
   tests,
@@ -25,7 +24,6 @@ pkgs.testers.runNixOSTest {
     # What the flake check in the sandbox needs, but not its result.
     virtualisation.additionalPaths = [
       nixpkgs.outPath
-      jail.outPath
       tests.inputDerivation
     ];
     nix.settings.experimental-features = [

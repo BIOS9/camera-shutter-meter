@@ -16,6 +16,9 @@ so the resolutions have not been reviewed independently.
 | One attack in the test failed for an unrelated reason | removed; the others assert the reason |
 | BOX-002 did not list the token | listed |
 
+The implementation was then changed from jail.nix to calling bubblewrap directly,
+and all results below are from after that change.
+
 ## Results
 
 `tests/agent.nix` passes for BOX-001 to BOX-010. Fifteen variants, each with one
@@ -34,7 +37,8 @@ protection removed, all failed the test:
 | BOX-010 | writable root; user namespaces allowed |
 
 With a real token, Claude Code answered in a terminal and made a commit that was
-fetched from the bundle. It connected only to `api.anthropic.com`.
+fetched from the bundle. It connected only to `api.anthropic.com`; its attempts to reach
+`github.com` and `downloads.claude.ai` were refused.
 
 ## Limits
 

@@ -2,13 +2,11 @@
   description = "Camera shutter meter: tools and checks";
 
   inputs.nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
-  inputs.jail.url = "sourcehut:~alexdavid/jail.nix";
 
   outputs =
     {
       self,
       nixpkgs,
-      jail,
     }:
     let
       forEachSystem =
@@ -27,7 +25,6 @@
           text = ''exec ${pkgs.lib.getExe pkgs.python3} ${./tools/speccheck.py} "$@"'';
         };
         agent = import ./tools/agent {
-          inherit jail;
           pkgs = import nixpkgs {
             inherit (pkgs.stdenv.hostPlatform) system;
             config.allowUnfreePredicate = p: nixpkgs.lib.getName p == "claude-code";
@@ -60,7 +57,7 @@
             self.packages.${pkgs.stdenv.hostPlatform.system}.speccheck
           ] "speccheck check";
           agent = import ./tests/agent.nix {
-            inherit pkgs nixpkgs jail;
+            inherit pkgs nixpkgs;
             inherit (self.packages.${pkgs.stdenv.hostPlatform.system}) agent;
             inherit (self.checks.${pkgs.stdenv.hostPlatform.system}) tests;
             source = self;

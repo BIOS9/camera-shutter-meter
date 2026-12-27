@@ -55,19 +55,21 @@ local MCP servers run outside it, according to its documentation.
 bubblewrap runs programs straight from the Nix store. Podman would need an image,
 which is a second artifact to build, lock and keep in step with the flake.
 
-### jail.nix writes the bubblewrap call
+### The flake calls bubblewrap directly
 
 | Candidate | In locked nixpkgs | Assessment |
 |---|---|---|
-| jail.nix | no, would be a flake input | builds bubblewrap wrappers in Nix and starts from minimal access; met every need in its trial |
-| bubblewrap directly | yes | works in the trial; the options are ours to maintain |
+| bubblewrap directly | yes | about 30 options in one list, covered by the test |
+| jail.nix | no, would be a flake input | Nix functions that write the bubblewrap call; worked, and was removed again |
 | sandbox-runtime | yes | has a host filter, but reads are open by default and Nix failed; its README calls it a research preview |
 | ai-jail | no | has a host filter and minimal environment by default; a larger program with its own configuration; not tried |
 | nixpak | no | also wraps bubblewrap in Nix; not tried |
 | aibox | no | shares the host's network and uses the agent's normal home files |
 
-jail.nix was chosen over calling bubblewrap directly, because its defaults are
-minimal and maintained elsewhere.
+The first implementation used jail.nix. Its account file helper was unsafe here,
+because it keeps files in the home folder, where the agent could replace them
+with links to host files. The store and settings protections did not use it
+either. The rest did not justify another input in code that protects the host.
 
 ### A stock proxy is the only way out
 The sandbox gets its own empty network. One Unix socket leads to a proxy outside
@@ -103,8 +105,6 @@ at once without conflicts. Git worktrees were rejected, because they share one
 ### The agent cannot replace its settings
 The root of the sandbox is read-only and new user namespaces are turned off.
 Otherwise the agent could rename `/etc`, or mount over it, and supply its own.
-jail.nix's `fake-passwd` was rejected: it keeps files in the home folder, where
-the agent could replace them with links to host files.
 
 ### Few programs on the search path
 The search path has what an agent needs to edit, commit and run Nix. KiCad and
