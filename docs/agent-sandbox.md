@@ -9,10 +9,11 @@ environment variables. Its programs can connect only to the hosts in
 
 1. Run `claude setup-token` and follow it in the browser. The token uses your
    Claude subscription and works for a year.
-2. Create a file that only you can read, then paste the token into it as one line:
+2. Run this, paste the token and press Enter. The token is not shown, and only
+   you can read the file it is saved in:
 
        install -D -m 600 /dev/null ~/.config/camera-shutter-meter/claude_token
-       nano ~/.config/camera-shutter-meter/claude_token
+       bash -c 'read -rsp "Token: " t && echo "$t" > ~/.config/camera-shutter-meter/claude_token'
 
 ## Start an agent
 
