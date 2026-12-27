@@ -18,11 +18,8 @@
       packages = forEachSystem (pkgs: {
         speccheck = pkgs.writeShellApplication {
           name = "speccheck";
-          runtimeInputs = [
-            pkgs.git
-            pkgs.python3
-          ];
-          text = ''exec python3 ${./tools/speccheck.py} "$@"'';
+          runtimeInputs = [ pkgs.git ];
+          text = ''exec ${pkgs.lib.getExe pkgs.python3} ${./tools/speccheck.py} "$@"'';
         };
       });
 
@@ -47,7 +44,9 @@
             openspec validate --archived --no-interactive
             openspec lifecycle actions
           '';
-          conformance = check "conformance" [ python ] "python3 tools/speccheck.py check";
+          conformance = check "conformance" [
+            self.packages.${pkgs.stdenv.hostPlatform.system}.speccheck
+          ] "speccheck check";
           tests = check "tests" [ python ] "pytest -p no:cacheprovider";
           lint =
             check "lint"
