@@ -57,12 +57,16 @@ The agent SHALL work in its own clone of the repository, and the sandbox SHALL g
 - **WHEN** a program in the sandbox adds commands to the clone's Git configuration and hooks, and a person then fetches from the clone
 - **THEN** none of those commands run
 
-### Requirement: BOX-006 Separate agent home
-The agent's home folder SHALL persist between runs, SHALL be used for this repository only, and SHALL start empty.
+### Requirement: BOX-006 Separate agents
+Each named agent SHALL have its own clone and its own home folder. Both SHALL persist between runs, and the home folder SHALL start empty.
 
 #### Scenario: Second run
-- **WHEN** the agent logs in and the sandbox is started again
-- **THEN** the login is still present
+- **WHEN** an agent writes a file in its home folder and is started again under the same name
+- **THEN** the file is still present
+
+#### Scenario: Two agents at once
+- **WHEN** two agents with different names run at the same time
+- **THEN** neither can read the other's clone or home folder
 
 #### Scenario: User has personal agent settings
 - **WHEN** the user has agent settings or memory in their own home folder
@@ -81,3 +85,21 @@ The sandbox SHALL be able to run the project's flake checks.
 #### Scenario: Agent checks its work
 - **WHEN** a flake check is built in the sandbox on an unmodified repository whose dependencies are in the Nix store
 - **THEN** it passes
+
+### Requirement: BOX-009 Limited login
+The sandbox SHALL give the agent only a long-lived Claude Code token, read from a file outside the repository, and SHALL refuse to start if other users can read that file.
+
+#### Scenario: Token file is private
+- **WHEN** the token file is readable by its owner only
+- **THEN** the agent starts with that token
+
+#### Scenario: Token file is readable by others
+- **WHEN** the token file is readable by its group or by everyone
+- **THEN** the command names the file and the agent does not start
+
+### Requirement: BOX-010 Fixed agent settings
+The sandbox SHALL turn off Remote Control, claude.ai connectors, artifacts, nonessential traffic and updates in Claude Code, and the agent SHALL NOT be able to change these settings.
+
+#### Scenario: Agent edits the settings
+- **WHEN** a program in the sandbox writes to the managed settings file
+- **THEN** the write fails

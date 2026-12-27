@@ -22,6 +22,12 @@ starts bubblewrap with an empty network. It keeps two small files in
 **tinyproxy 1.11.3** with `socat` over a Unix socket as the only way out: a listed
 host loaded, two unlisted ones got status 403 and a direct connection failed.
 
+**Claude Code 2.1.357 with a token from `claude setup-token`** and
+`api.anthropic.com` as the only listed host: a prompt was answered and no MCP
+servers were listed. Remote Control refused to start, also without the fixed
+settings; the message called the token "limited to inference-only". Without the
+fixed settings, Claude Code also tried to reach a Datadog host.
+
 **Git in a repository shared with the sandbox**, with `.git/config` and
 `.git/hooks` read-only: code planted from inside ran outside on the next
 `git status`, in two ways.
@@ -80,6 +86,16 @@ The agent commits, and a person fetches and pushes. A token limited to this repo
 rejected, because GitHub would have to be an allowed host, and anything the
 agent can read could be published there.
 
+### The agent uses a setup token
+The token uses the person's subscription but cannot start Remote Control. A full
+login was rejected, because it gives access to the whole account. An API key was
+rejected, because it is billed separately; its advantage is a spending limit.
+
+### Each agent has a name
+The name selects a clone and a home folder, so several features can be worked on
+at once without conflicts. Git worktrees were rejected, because they share one
+`.git` folder.
+
 ### Tests run in a NixOS virtual machine
 nixpkgs' NixOS tests can hold a fake home folder with secrets, a listed host and
 an unlisted host, without the internet. An ordinary Nix build is itself
@@ -90,6 +106,10 @@ sandboxed, which can prevent bubblewrap from creating its namespaces.
 - [The Nix daemon runs outside and downloads what a build asks for, so a build
   could carry data out] → accepted and documented; removing the daemon would
   prevent building.
+- [The agent can read its token, which is valid for a year, and the Claude Code
+  documentation does not say how to revoke it] → keep the host list short, and
+  treat the token as one that can leak.
+- [All agents share the limits of one subscription] → accepted.
 - [Data can be sent to an allowed host] → keep the list short, and give the
   sandbox nothing worth sending.
 - [The agent can edit `flake.nix` and other files that a person then runs] →
@@ -102,4 +122,4 @@ sandboxed, which can prevent bubblewrap from creating its namespaces.
 
 ## Open Questions
 
-None that change the specs. The login is decided in task 1.3.
+None.
