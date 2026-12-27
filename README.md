@@ -12,6 +12,14 @@ shutter fires, and a computer works out the timing from the recordings.
 or used as an instrument.** It contains the research behind the design and the
 tools that check the work.
 
+## Made with AI
+
+AI (Anthropic's Claude) writes most of this repository, including the research,
+specs, code and documentation, under a person's direction. AI makes convincing
+mistakes, and the automated checks cannot catch all of them. Check part numbers,
+calculations and circuits against the datasheets before you spend money, build
+anything or connect it to a camera. The licences provide no warranty.
+
 ## Find your way
 
 - [How it works](docs/how-it-works.md): the measurement, explained
